@@ -1,65 +1,73 @@
-import Image from "next/image";
+import { Metadata } from 'next'
+import Link from 'next/link'
+
+export const metadata: Metadata = {
+  title: 'Antinuisibles Paris — Désinfection & Dératisation',
+  description: 'Agence professionnelle de désinfection et dératisation à Paris. Devis gratuit en ligne.',
+}
+
+const SERVICES = [
+  { icon: '🐀', label: 'Dératisation', desc: 'Rats et souris éliminés durablement' },
+  { icon: '🪳', label: 'Désinsectisation', desc: 'Cafards, punaises, frelons' },
+  { icon: '🛡️', label: 'Prévention', desc: "Contrats d'entretien annuels" },
+  { icon: '⚡', label: 'Urgences', desc: 'Intervention sous 24h sur Paris' },
+]
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="min-h-screen bg-white">
+      <section className="bg-linear-to-br from-green-900 via-green-800 to-emerald-700 text-white px-6 py-20 text-center">
+        <div className="max-w-3xl mx-auto space-y-6">
+          <div className="text-5xl" aria-hidden>🛡️</div>
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">
+            Antinuisibles Paris
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-green-200 text-lg sm:text-xl max-w-xl mx-auto">
+            Désinfection, dératisation et traitement des nuisibles pour professionnels et copropriétés.
+            Agréé, rapide et discret.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/devis"
+            className="inline-block mt-4 px-10 py-4 bg-white text-green-800 font-bold rounded-2xl text-lg hover:bg-green-50 transition shadow-lg focus:outline-none focus:ring-4 focus:ring-white/50"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Demander un devis gratuit →
+          </Link>
+          <p className="text-green-300 text-sm">Réponse garantie sous 24h</p>
         </div>
-      </main>
-    </div>
-  );
+      </section>
+
+      <section className="py-16 px-6 bg-gray-50">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-2xl font-bold text-gray-800 text-center mb-10">Nos interventions</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {SERVICES.map((s) => (
+              <div key={s.label} className="bg-white rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition">
+                <div className="text-4xl mb-3" aria-hidden>{s.icon}</div>
+                <h3 className="font-semibold text-gray-800">{s.label}</h3>
+                <p className="text-sm text-gray-500 mt-1">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 px-6 text-center">
+        <div className="max-w-lg mx-auto space-y-4">
+          <h2 className="text-2xl font-bold text-gray-800">Prêt à en finir avec les nuisibles ?</h2>
+          <p className="text-gray-500">Notre équipe certifiée intervient sur tout Paris et la petite couronne.</p>
+          <Link
+            href="/devis"
+            className="inline-block px-10 py-4 bg-green-700 hover:bg-green-800 text-white font-bold rounded-2xl text-lg transition focus:outline-none focus:ring-4 focus:ring-green-500/50"
+          >
+            Obtenir mon devis
+          </Link>
+        </div>
+      </section>
+
+      <footer className="border-t border-gray-100 py-6 text-center text-xs text-gray-400">
+        © {new Date().getFullYear()} Antinuisibles Paris —{' '}
+        <Link href="/admin" className="hover:text-gray-600 transition">Administration</Link>
+      </footer>
+    </main>
+  )
 }
